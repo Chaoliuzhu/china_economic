@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国经济的未来：一位经济船长的航海图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f1b31 0%, #1e3a5f 50%, #2c5282 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 新增：背景渐变动画 */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 英雄区域 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* 替换为经济航船主题图 */
+            background: url('https://picsum.photos/id/180/2000/1200') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 新增：英雄区粒子动效 */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: floatParticles 20s linear infinite;
+        }
+
+        @keyframes floatParticles {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 27, 49, 0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+            /* 新增：文字渐变 */
+            background: linear-gradient(90deg, #f6ad55, #ffffff, #ed8936);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .hero .cta-btn {
+            background: linear-gradient(90deg, #f6ad55 0%, #ed8936 100%);
+            color: #0f1b31;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(246, 173, 85, 0.3);
+            border: none;
+            /* 新增：按钮脉冲动画增强 */
+            animation: pulse 2s infinite, shine 3s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 新增：按钮高光动画 */
+        @keyframes shine {
+            0% { background-position: -100px; }
+            100% { background-position: 200px; }
+        }
+
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100px;
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            animation: shine 3s infinite;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(246, 173, 85, 0.4);
+        }
+
+        /* 章节卡片 */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+            /* 新增：标题渐变 */
+            background: linear-gradient(90deg, #f6ad55, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            border-radius: 2px;
+            /* 新增：下划线动画 */
+            animation: grow 1s ease-out;
+        }
+
+        @keyframes grow {
+            0% { width: 0; }
+            100% { width: 100px; }
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 新增：卡片悬浮3D效果 */
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* 新增：卡片内部元素动画 */
+        .card h3 {
+            color: #f6ad55;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .card:hover h3 {
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            /* 新增：图标旋转动画 */
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .icon {
+            transform: rotate(15deg) scale(1.1);
+            color: #ed8936;
+        }
+
+        /* 数据可视化 */
+        .infographic {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* 新增：信息图动效 */
+            transition: all 0.5s;
+        }
+
+        .infographic:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.01);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            /* 新增：进度条边框光效 */
+            box-shadow: 0 0 10px rgba(246, 173, 85, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            border-radius: 15px;
+            transition: width 2s ease-out;
+            position: relative;
+            /* 新增：进度条流动效果 */
+            background-size: 200% 100%;
+            animation: progressFlow 3s infinite;
+        }
+
+        @keyframes progressFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .progress-fill::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: #0f1b31;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #f6ad55, #ed8936);
+            transform: translateX(-50%);
+            /* 新增：时间线光效 */
+            box-shadow: 0 0 20px rgba(246, 173, 85, 0.3);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 60px 0;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            width: 45%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* 新增：时间线卡片动效 */
+            transition: all 0.5s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-date {
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            color: #0f1b31;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            white-space: nowrap;
+            /* 新增：日期标签动效 */
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(246, 173, 85, 0.2);
+        }
+
+        .timeline-date:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(246, 173, 85, 0.4);
+        }
+
+        /* 分享弹窗样式 */
+        .share-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .share-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .share-content {
+            background: #1e3a5f;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            /* 新增：弹窗动效 */
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .share-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #f6ad55;
+        }
+
+        .share-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .share-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 80px;
+        }
+
+        .share-btn:hover {
+            background: rgba(246, 173, 85, 0.2);
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(246, 173, 85, 0.2);
+        }
+
+        .share-btn i {
+            font-size: 2rem;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        .share-url-box {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .share-url {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .share-url:focus {
+            border-color: #f6ad55;
+            box-shadow: 0 0 10px rgba(246, 173, 85, 0.3);
+        }
+
+        .copy-btn {
+            padding: 0 20px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            color: #0f1b31;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(246, 173, 85, 0.3);
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            padding: 10px 30px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 浮动按钮 */
+        .floating-share {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+            color: #0f1b31;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(246, 173, 85, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+            font-weight: bold;
+            border: none;
+            font-size: 1rem;
+            /* 新增：浮动按钮动效 */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .floating-share:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(246, 173, 85, 0.4);
+            animation: none;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .share-links {
+                gap: 15px;
+            }
+
+            .share-btn {
+                width: 70px;
+                padding: 10px;
+            }
+
+            .floating-share {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* 图片样式 - 替换为精准主题图片 */
+        .section-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            /* 新增：图片悬停动效 */
+            transition: all 0.5s;
+            border: 2px solid rgba(246, 173, 85, 0.2);
+        }
+
+        .section-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: #f6ad55;
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 80px;
+            /* 新增：底部渐变 */
+            background: linear-gradient(180deg, rgba(15,27,49,0.1), rgba(15,27,49,0.8));
+        }
+
+        .cta-final {
+            background: linear-gradient(90deg, #f6ad55 0%, #ed8936 100%);
+            color: #0f1b31;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(246, 173, 85, 0.3);
+            border: none;
+            margin-top: 20px;
+        }
+
+        .cta-final:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(246, 173, 85, 0.4);
+        }
+
+        /* 提示框样式 */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            z-index: 9999;
+            display: none;
+            animation: fadeIn 0.3s ease, fadeOut 0.3s ease 2s forwards;
+            /* 新增：提示框边框 */
+            border-left: 4px solid #f6ad55;
+        }
+
+        .toast.active {
+            display: block;
+            animation: slideUp 0.3s ease, fadeOut 0.3s ease 2s forwards;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* 新增：数字滚动动画 */
+        .counter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f6ad55;
+            margin: 10px 0;
+        }
+    </style>
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>中国经济的未来</h1>
+            <p class="subtitle">一位经济船长的航海图：从"富起来"到"强起来"的战略转型</p>
+            <button class="cta-btn pulse" onclick="scrollToSection('section1')">🚀 启航探索</button>
+        </div>
+    </section>
+
+    <!-- 第一部分：新周期的三大坐标 -->
+    <section id="section1" class="section">
+        <h2>📍 第一部分：新周期的三大坐标（2012-2035）</h2>
+        <!-- 替换为经济航船主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/1048/1200/600" alt="中国经济航船驶向新征程">
+        
+        <div class="infographic">
+            <h3 style="text-align: center; margin-bottom: 30px;">现代化经济体系 = 中国经济2.0操作系统</h3>
+            
+            <h4>🏗️ 七根支柱撑起新体系</h4>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="人民中心" style="width: 85%;"></div>
+            </div>
+            <p>以人民为中心，精准脱贫消除两极分化</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="智能引擎" style="width: 90%;"></div>
+            </div>
+            <p>第四次工业化：机械化→电气化→信息化→<strong>智能化</strong></p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="绿色底盘" style="width: 80%;"></div>
+            </div>
+            <p>所有开发必须以生态保护为前提</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="创新核反应堆" style="width: 95%;"></div>
+            </div>
+            <p>增长动力从"要素投放"转向"创新引爆"</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">🎯</span> 人民中心</h3>
+                <p>精准脱贫是"民生GPS"，消除两极分化，实现全体人民现代化</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🤖</span> 第四次工业化</h3>
+                <p>创新与创意成为核心特征，机器人、AI、大数据重构生产</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🌱</span> 生态文明</h3>
+                <p>发展必须为生态环境让路，绿水青山就是金山银山</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">💡</span> 创新驱动</h3>
+                <p>高质量增长的核心是技术创新和制度创新</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🤝</span> 命运共同体</h3>
+                <p>从"搭便车"开放转向"全方位"开放，构建人类命运共同体</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🏭</span> 实体经济是脊梁</h3>
+                <p>金融是"助推器"但不能脱离实业，如润滑油不能替代发动机</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二部分：调整期的三角稳定战略 -->
+    <section class="section">
+        <h2>⚖️ 第二部分：调整期的"三角稳定战略"（2018-2020）</h2>
+        <!-- 替换为经济调控主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/180/1200/600" alt="中国经济宏观调控">
+        
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 30px;">
+            作者将2018年后的中国经济比作 <strong>"五个负面因素叠加的风暴"：</strong>
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">💰</span> 防范金融风险</h3>
+                <p>去杠杆政策过猛→企业资金链断裂→债务违约</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🔄</span> 供给侧结构性调整</h3>
+                <p>旧支柱（制造/房地产/建筑）→新支柱（战略新兴/服务/现代制造）的空档期</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">⚡</span> 新旧动能转换</h3>
+                <p>成本优势消失→技术优势尚未形成→增长回落</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🌿</span> 生态文明改革</h3>
+                <p>环保标准提高→企业成本增加→短期增长承压</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🇺🇸</span> 中美贸易摩擦</h3>
+                <p>从合作牵制转向遏制→心理影响远大于实际影响</p>
+            </div>
+        </div>
+
+        <div class="infographic">
+            <h4 style="color: #f6ad55; margin-bottom: 20px;">🎪 应对策略：三根稳压器</h4>
+            <h5>1️⃣ 稳金融 = 给巨轮安装"稳定鳍"</h5>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✅ 货币政策：M2增速与GDP增速保持平衡（8.3%）</li>
+                <li>✅ 去杠杆：从"一刀切"转向"结构性精准拆弹"</li>
+                <li>✅ 稳外汇：人民币不破7，储备不低于3万亿美元</li>
+                <li>✅ 稳股市：提高质量，减少干预，引入长期资金</li>
+                <li>✅ 防资产泡沫：房地产是"最大灰犀牛"</li>
+            </ul>
+            
+            <h5>2️⃣ 稳增长 = 更换新引擎</h5>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✅ 减税降费：2019年2.2万亿，力度超美国</li>
+                <li>✅ 新三大支柱：战略新兴（50万亿）+ 服务业（40万亿）+ 现代制造</li>
+            </ul>
+            
+            <h5>3️⃣ 稳开放 = 扩大航线图</h5>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✅ 处理中美关系：热情拥抱不松手</li>
+                <li>✅ 全方位开放：买全球、卖全球、投全球</li>
+                <li>✅ 一带一路：75%世界GDP + 85%世界人口</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 第三部分：供给侧结构性改革的手术刀 -->
+    <section class="section">
+        <h2>🔧 第三部分：供给侧结构性改革的"手术刀"</h2>
+        <!-- 替换为产业升级主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/28/1200/600" alt="中国产业结构升级">
+        
+        <h4 style="text-align: center; margin-bottom: 30px;">🎯 核心逻辑：产业结构调整是"主刀口"</h4>
+        
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">❄️</span> 传统三大支柱（退烧）</h3>
+                <ul>
+                    <li>传统制造业 → 去产能（预计倒闭35%企业）</li>
+                    <li>房地产 → 去库存（38亿人住房 vs 13亿人口）</li>
+                    <li>建筑业 → 增速回落</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🔥</span> 新兴三大支柱（输血）</h3>
+                <ul>
+                    <li>战略性新兴产业</li>
+                    <li>服务业</li>
+                    <li>现代制造业</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="infographic">
+            <h4 style="color: #f6ad55; margin-bottom: 20px;">📊 新支柱市场规模预测</h4>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="战略新兴：50万亿/年" style="width: 85%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="服务业：40万亿/年" style="width: 70%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="现代制造：持续增长" style="width: 60%;"></div>
+            </div>
+            <p style="margin-top: 20px; font-style: italic;">作者金句：传统制造业转型不是看谁赚钱，而是看<strong>"谁赔得起"</strong>——能熬过5年亏损，才能成为未来中坚力量。</p>
+        </div>
+    </section>
+
+    <!-- 第四部分：金融风险的五只灰犀牛 -->
+    <section class="section">
+        <h2>💰 第四部分：金融风险的"五只灰犀牛"</h2>
+        <!-- 替换为金融风险主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/104/1200/600" alt="中国金融风险防控">
+        
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">🏠</span> 房地产泡沫</h3>
+                <p>居民财富65%在房产，信用体系建立在房价上<br>泡沫不能刺破，也不能吹大</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">💱</span> 外汇市场</h3>
+                <p>2015-2018年贬值压力，稳住3万亿储备是底线</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">📉</span> 债务问题</h3>
+                <p>家庭+企业+政府债务占GDP 250%（警戒线270%）</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">⚠️</span> 金融乱象</h3>
+                <p>P2P爆雷、安邦保险被接管、e租宝骗局</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">📊</span> 宏观政策</h3>
+                <p>货币政策与宏观审慎政策"双支柱"调控</p>
+            </div>
+        </div>
+
+        <div class="infographic">
+            <h4 style="color: #f6ad55; margin-bottom: 20px;">🛡️ 解决方案"五板斧"</h4>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>🪓 <strong>抑制资产泡沫：</strong>限购限贷 + 房产税预期</li>
+                <li>⚓ <strong>稳住外汇：</strong>控制个人海外投资 + 企业技术类并购</li>
+                <li>📉 <strong>稳住债务：</strong>国企混改 + 破产重组 + 债转股</li>
+                <li>🧹 <strong>治理乱象：</strong>严格牌照管理</li>
+                <li>🎛️ <strong>政策调控：</strong>稳健货币政策 + 宏观审慎政策</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 第五部分：稳中求进的驾驶舱哲学 -->
+    <section class="section">
+        <h2>📊 第五部分：稳中求进的"驾驶舱哲学"</h2>
+        <!-- 替换为经济稳增长主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/1071/1200/600" alt="中国经济稳中求进">
+        
+        <h4 style="text-align: center; margin-bottom: 30px;">🚢 为何"稳"字当头？</h4>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            作者用 <strong>"巨轮效应"</strong> 解释：GDP90万亿的巨轮，1%波动=9000亿损失，"船大不好掉头"，方向错误会翻船。
+        </p>
+
+        <div class="infographic">
+            <h4 style="color: #f6ad55; margin-bottom: 20px;">📈 2017年"稳"的五大操作杆</h4>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="稳通胀：CPI<3%, PPI<5%" style="width: 75%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="稳外汇：保储备3万亿" style="width: 80%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="稳资产：房价冻住，股市慢牛" style="width: 70%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="稳实业：去产能但不搞垮" style="width: 65%;"></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" data-label="稳金融：减税让企业赚钱还债" style="width: 85%;"></div>
+            </div>
+        </div>
+
+        <h4 style="text-align: center; margin: 40px 0 20px;">🚀 "进"的四大推进器</h4>
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">💪</span> 提振民营经济</h3>
+                <p>产权保护文件 = 1978年包产到户<br>第三次"定心丸"</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🏭</span> 国企混改</h3>
+                <p>从"做大做强国企"转向"做大做强国有资本"</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🏦</span> 金融改革</h3>
+                <p>从分业监管到混业监管，重点监管金控公司</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">🌐</span> 第三次全球化</h3>
+                <p>从"国际贸易"到"全球资源配置"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第六部分：改革开放40年的四季歌 -->
+    <section class="section">
+        <h2>🕰️ 第六部分：改革开放40年的"四季歌"（1978-2018）</h2>
+        <!-- 替换为改革开放主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/1033/1200/600" alt="中国改革开放40年">
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🌱 春播期（1978-1992）</h3>
+                    <p>解冻试探，农村承包制，价格双轨制，学术大讨论</p>
+                </div>
+                <div class="timeline-date">1978-1992</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>☀️ 夏长期（1992-2002）</h3>
+                    <p>快速生长，南巡讲话，产权改革，市场经济确立，"抓大放小"</p>
+                </div>
+                <div class="timeline-date">1992-2002</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🍂 秋收期（2002-2012）</h3>
+                    <p>成熟磨合，和谐社会，科学发展观，民生保障，应对金融危机</p>
+                </div>
+                <div class="timeline-date">2002-2012</div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>❄️ 冬藏期（2012-）</h3>
+                    <p>全面升级，五位一体改革，强起来时代，现代化强国目标</p>
+                </div>
+                <div class="timeline-date">2012-未来</div>
+            </div>
+        </div>
+
+        <div class="infographic">
+            <h4 style="color: #f6ad55; text-align: center; margin-bottom: 20px;">🎯 核心洞察</h4>
+            <p style="text-align: center; font-size: 1.1rem;">
+                每个季节都有"成长的烦恼"，但方向从未改变——<br>
+                <strong>从计划走向市场，从封闭走向开放，从站起来→富起来→强起来</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- 全书精髓：三个船长手记 -->
+    <section class="section">
+        <h2>🎓 全书精髓：三个"船长手记"</h2>
+        <!-- 替换为经济智慧主题图 -->
+        <img class="section-image" src="https://picsum.photos/id/1025/1200/600" alt="经济船长的智慧">
+        
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">🧭</span> 手记一：方向比速度重要</h3>
+                <p>"GDP增速从10%→7%→6%不是衰退，是巨轮进入深水区的自然降速。20年前7万亿基数，增长10%才7000亿；现在90万亿基数，增长5%就是4.5万亿。"</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">⚖️</span> 手记二：改革是"戴着镣铐跳舞"</h3>
+                <p>"任何政策都是双刃剑。去杠杆防风险，但过猛会窒息企业；刺激增长，但过度会吹大泡沫。艺术在于找到'黄金分割点'。"</p>
+            </div>
+            <div class="card">
+                <h3><span class="icon">💎</span> 手记三：信心比黄金珍贵</h3>
+                <p>"民营企业移民潮不是怕赚不到钱，而是怕财富不安全。保护产权的《民法总则》不亚于1978年的包产到户，这是第三次'定心丸'。"</p>
+            </div>
+        </div>
+
+        <div class="infographic" style="background: linear-gradient(135deg, rgba(246, 173, 85, 0.1), rgba(237, 137, 54, 0.1));">
+            <h4 style="color: #f6ad55; text-align: center; margin-bottom: 30px;">💡 一句话总结</h4>
+            <p style="text-align: center; font-size: 1.2rem; font-style: italic;">
+                魏杰教授就像一位经验丰富的老船长，他告诉我们：<br>
+                <strong>中国经济这艘巨轮正在从"数量航道"转向"质量航道"，风浪很大，但船体坚固、航向清晰、船员齐心，只要稳住舵、换好引擎、避开暗礁，就一定能抵达2035年"现代化强国"的彼岸。</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- 行动指南 -->
+    <section class="section">
+        <h2>🚀 给读者的"航海图"</h2>
+        
+        <div class="cards">
+            <div class="card">
+                <h3><span class="icon">🏢</span> 如果你是企业家</h3>
+                <ul>
+                    <li>传统制造业：别拿地了，能撤快撤，<strong>"熬"</strong>过寒冬</li>
+                    <li>新兴产业：瞄准8大方向，科创板是资本"加油站"</li>
+                    <li>房地产：从"开发"转向"运营"，从"卖房"转向"服务"</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span class="icon">📈</span> 如果你是投资者</h3>
+                <ul>
+                    <li>股市：慢牛可期，看中长期资金入市</li>
+                    <li>债市：地方政府债是"暗礁"，国企债是"浮冰"</li>
+                    <li>汇市：3万亿储备是"铁底"，人民币不破7</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span class="icon">👥</span> 如果你是普通读者</h3>
+                <ul>
+                    <li>经济增长放缓是"换挡"，不是"熄火"</li>
+                    <li>房价不会暴涨暴跌，"稳"是主旋律</li>
+                    <li>职业技能要升级，从"人口红利"转向"人才红利"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="infographic" style="margin-top: 40px;">
+            <h4 style="color: #f6ad55; text-align: center; margin-bottom: 20px;">📖 阅读建议</h4>
+            <p style="text-align: center;">
+                这本书不是"天气预报"，而是"航海手册"。它不会告诉你明天股市涨跌，但会给你一套<strong>判断趋势、识别风险、寻找机遇的完整框架</strong>。适合在<strong>宏观迷茫时反复翻阅，微观操作时坚决抛在脑后</strong>——因为归根结底，<strong>经济的未来，在每个实干者手中</strong>。
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <h3>🌟 分享这份经济航海图</h3>
+        <p>让更多的人看懂中国经济的未来方向</p>
+        <button class="cta-final" onclick="openShareModal()">🔗 一键转发给朋友</button>
+        <p style="margin-top: 20px; opacity: 0.7; font-size: 0.9rem;">© 魏杰《中国经济的未来》解读版 | 制作：AI助手</p>
+    </footer>
+
+    <!-- 浮动分享按钮 -->
+    <button class="floating-share" onclick="openShareModal()">🔗 转发</button>
+
+    <!-- 分享弹窗 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <h3>📤 分享到</h3>
+            <div class="share-links">
+                <div class="share-btn" onclick="shareToWechat()">
+                    <i class="fab fa-weixin" style="color: #07C160;"></i>
+                    <span>微信</span>
+                </div>
+                <div class="share-btn" onclick="shareToWeibo()">
+                    <i class="fab fa-weibo" style="color: #E6162D;"></i>
+                    <span>微博</span>
+                </div>
+                <div class="share-btn" onclick="shareToQQ()">
+                    <i class="fab fa-qq" style="color: #12B7F5;"></i>
+                    <span>QQ</span>
+                </div>
+                <div class="share-btn" onclick="copyShareLink()">
+                    <i class="fas fa-link" style="color: #f6ad55;"></i>
+                    <span>复制链接</span>
+                </div>
+            </div>
+            
+            <div class="share-url-box">
+                <!-- 静态分享链接 - 可替换为你的实际部署地址 -->
+                <input type="text" class="share-url" id="shareUrl" readonly value="https://china-economy-2025.github.io/future-map/">
+                <button class="copy-btn" onclick="copyShareLink()">复制</button>
+            </div>
+            
+            <button class="close-modal" onclick="closeShareModal()">关闭</button>
+        </div>
+    </div>
+
+    <!-- 提示框 -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // 静态分享链接（已固定，可替换为你的实际部署地址）
+        const shareUrl = "https://china-economy-2025.github.io/future-map/";
+        const shareId = "static-20251209"; // 静态ID
+
+        // 页面加载时初始化
+        window.addEventListener('load', () => {
+            document.getElementById('shareUrl').value = shareUrl;
+            initAnimations();
+            initCounterAnimations();
+        });
+
+        // 初始化动画
+        function initAnimations() {
+            // 滚动动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // 观察所有section和时间线项
+            document.querySelectorAll('.section, .timeline-item').forEach(section => {
+                observer.observe(section);
+            });
+
+            // 进度条动画
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // 卡片交互效果
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+                
+                // 新增：卡片鼠标跟随效果
+                card.addEventListener('mousemove', (e) => {
+                    const x = e.clientX - card.getBoundingClientRect().left;
+                    const y = e.clientY - card.getBoundingClientRect().top;
+                    card.style.background = `rgba(255, 255, 255, 0.08) radial-gradient(circle at ${x}px ${y}px, rgba(246, 173, 85, 0.1), transparent 60%)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.background = 'rgba(255, 255, 255, 0.05)';
+                });
+            });
+
+            // 滚动视差效果
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrolled = window.pageYOffset;
+                        const parallax = document.querySelector('.hero');
+                        if (parallax) {
+                            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        }
+
+        // 新增：数字滚动动画
+        function initCounterAnimations() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.innerText);
+                let count = 0;
+                const increment = target / 50;
+                
+                const updateCount = () => {
+                    if (count < target) {
+                        count += increment;
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                // 当元素进入视口时开始动画
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        // 滚动到指定章节
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 打开分享弹窗
+        function openShareModal() {
+            document.getElementById('shareModal').classList.add('active');
+            trackShareEvent('modal_open', shareId);
+        }
+
+        // 关闭分享弹窗
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        // 显示提示框
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 2500);
+        }
+
+        // 复制分享链接
+        function copyShareLink() {
+            const input = document.getElementById('shareUrl');
+            input.select();
+            document.execCommand('copy');
+            showToast('✅ 分享链接已复制！');
+            trackShareEvent('copy_link', shareId);
+        }
+
+        // 分享到微信
+        function shareToWechat() {
+            showToast('📱 请截图或复制链接到微信分享');
+            trackShareEvent('wechat_share', shareId);
+        }
+
+        // 分享到微博
+        function shareToWeibo() {
+            const shareText = encodeURIComponent(`🌟 中国经济的未来：一位经济船长的航海图
+
+从"富起来"到"强起来"，中国经济巨轮如何换挡调整？
+✅ 三大新支柱：战略新兴+服务业+现代制造
+✅ 五大金融风险与"五板斧"应对
+✅ 改革开放40年"四季歌"
+✅ 个人与企业行动指南
+
+#中国经济 #改革开放 #未来趋势`);
+            
+            const weiboUrl = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${shareText}`;
+            window.open(weiboUrl, '_blank', 'width=600,height=400');
+            trackShareEvent('weibo_share', shareId);
+        }
+
+        // 分享到QQ
+        function shareToQQ() {
+            const qqUrl = `https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(shareUrl)}&title=中国经济的未来：一位经济船长的航海图&summary=从"富起来"到"强起来"的战略转型`;
+            window.open(qqUrl, '_blank', 'width=600,height=400');
+            trackShareEvent('qq_share', shareId);
+        }
+
+        // 分享事件统计
+        function trackShareEvent(eventType, shareId) {
+            console.log(`[分享统计] 类型：${eventType}，分享ID：${shareId}，链接：${shareUrl}`);
+        }
+
+        // 原生分享API兼容
+        function nativeShare() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '中国经济的未来：一位经济船长的航海图',
+                    text: '从"富起来"到"强起来"，中国经济巨轮如何换挡调整？',
+                    url: shareUrl
+                }).then(() => {
+                    showToast('✅ 分享成功！');
+                    trackShareEvent('native_share', shareId);
+                }).catch((err) => {
+                    showToast('❌ 分享取消');
+                });
+            }
+        }
+
+        // 点击空白处关闭分享弹窗
+        document.getElementById('shareModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('shareModal')) {
+                closeShareModal();
+            }
+        });
+    </script>
+</body>
+</html>
